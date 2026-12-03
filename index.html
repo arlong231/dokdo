@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>6차시 | 바다는 어디까지 우리 것일까?</title>
+<style>
+:root{--navy:#1B2A4A;--purple:#7B3FB0;--lpur:#F1ECFA;--blue:#1D5FA8;--lblue:#E3EEF9;--green:#23784A;--lgreen:#E2F1E7;
+--orange:#C0641B;--lorange:#FBEBDD;--gray:#6B7280;--line:#D6D9E0;--bg:#F7F8FB}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"NanumGothic","나눔고딕","Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--navy);background:var(--bg)}
+.wrap{max-width:980px;margin:0 auto;padding:16px 16px 60px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.tag{border:1.5px solid var(--navy);border-radius:20px;padding:4px 14px;font-weight:700;font-size:14px;background:#fff}
+.steps{display:flex;gap:6px;flex-wrap:wrap}
+.st{font-size:13px;padding:4px 10px;border-radius:12px;background:#E9EBF0;color:var(--gray);font-weight:700}
+.st.on{background:var(--purple);color:#fff}.st.done{background:var(--lpur);color:var(--purple)}
+.card{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:22px 22px}
+h1{font-size:28px;margin:4px 0 10px;line-height:1.3}
+h2{font-size:24px;margin:0 0 6px;line-height:1.35}
+.sub{font-size:17px;color:#374151;line-height:1.65;margin:4px 0 12px}
+.hl{color:var(--purple);font-weight:800}.or{color:var(--orange);font-weight:800}.bl{color:var(--blue);font-weight:800}
+.turn{display:inline-block;background:var(--lorange);color:var(--orange);font-weight:800;border-radius:10px;padding:5px 12px;font-size:15px;margin:2px 0 10px}
+.talk{background:var(--lpur);border-radius:12px;padding:10px 14px;font-size:16px;margin:10px 0;line-height:1.55}
+.talk b{color:var(--purple)}
+input[type=text]{width:100%;font-size:19px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;font-family:inherit}
+input[type=text]:focus{outline:none;border-color:var(--purple)}
+.btn{display:inline-block;border:none;border-radius:14px;padding:14px 22px;font-size:19px;font-weight:800;font-family:inherit;background:var(--purple);color:#fff;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--purple);border:2px solid var(--purple)}
+.btn.wide{display:block;width:100%;margin-top:14px}
+.btn:disabled{opacity:.4}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.fb{margin-top:12px;border-radius:12px;padding:12px 15px;font-size:17px;line-height:1.6;display:none}
+.fb.ok{display:block;background:var(--lgreen);border-left:6px solid var(--green)}
+.fb.no{display:block;background:var(--lorange);border-left:6px solid var(--orange)}
+.hidden{display:none!important}
+/* matching */
+.mgrid{display:grid;grid-template-columns:1fr 1.6fr;gap:12px}
+.col{display:flex;flex-direction:column;gap:8px}
+.chip{border:2px solid var(--line);background:#fff;border-radius:12px;padding:11px 12px;font-size:17px;text-align:left;font-family:inherit;color:var(--navy);cursor:pointer;line-height:1.45}
+.chip.term{font-weight:800;text-align:center}
+.chip.sel{border-color:var(--purple);background:var(--lpur)}
+.chip.paired{background:var(--lgreen);border-color:var(--green);color:var(--green);cursor:default}
+.chip.bad{animation:shake .3s;border-color:var(--orange)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+/* concept map */
+.bank{display:flex;flex-wrap:wrap;gap:8px;min-height:52px;padding:10px;border:2px dashed var(--line);border-radius:12px;margin-bottom:12px}
+.pill{border:2px solid var(--navy);background:#fff;border-radius:22px;padding:8px 14px;font-size:17px;font-weight:700;font-family:inherit;color:var(--navy);cursor:pointer}
+.pill.sel{background:var(--navy);color:#fff}
+.pill.right{border-color:var(--green);background:var(--lgreen);color:var(--green)}
+.pill.wrong{border-color:var(--orange);background:var(--lorange);color:var(--orange)}
+.map{display:grid;grid-template-columns:1fr 1fr;gap:12px;position:relative}
+.center{grid-column:1/3;text-align:center;font-size:22px;font-weight:900;color:#fff;background:var(--purple);border-radius:14px;padding:10px}
+.branch{border:2px solid var(--line);border-radius:14px;padding:10px;min-height:120px;background:#fff;cursor:pointer}
+.branch h3{margin:0 0 8px;font-size:18px}
+.branch .in{display:flex;flex-wrap:wrap;gap:6px}
+.b1{border-color:var(--blue)}.b1 h3{color:var(--blue)}
+.b2{border-color:var(--green)}.b2 h3{color:var(--green)}
+.b3{border-color:var(--orange)}.b3 h3{color:var(--orange)}
+.b4{border-color:var(--purple)}.b4 h3{color:var(--purple)}
+.links{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.link{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:18px;background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 12px}
+.link b{background:var(--lblue);padding:4px 10px;border-radius:8px}
+select{font-size:17px;padding:8px;border-radius:10px;border:2px solid var(--purple);font-family:inherit;color:var(--navy);background:#fff;max-width:100%}
+.link.ok{border-color:var(--green);background:var(--lgreen)}.link.no{border-color:var(--orange);background:var(--lorange)}
+/* timeline */
+.tl{display:flex;flex-direction:column;gap:8px}
+.ev{display:flex;align-items:center;gap:10px;border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;font-size:17px;cursor:pointer;line-height:1.45}
+.ev .n{width:34px;height:34px;flex:none;border-radius:50%;background:#E9EBF0;display:flex;align-items:center;justify-content:center;font-weight:900}
+.ev.placed{border-color:var(--purple)}.ev.placed .n{background:var(--purple);color:#fff}
+.ev .yr{margin-left:auto;font-weight:900;color:var(--green);display:none}
+.ev.reveal .yr{display:block}
+.ev.wrongpos{border-color:var(--orange);background:var(--lorange)}
+.opts{display:grid;gap:8px;margin-top:8px}
+.opt{border:2px solid var(--line);background:#fff;border-radius:12px;padding:12px 14px;font-size:17px;text-align:left;font-family:inherit;color:var(--navy);cursor:pointer}
+.opt.sel{border-color:var(--purple);background:var(--lpur)}
+.opt.ok{border-color:var(--green);background:var(--lgreen)}
+.opt.no{border-color:var(--orange);background:var(--lorange)}
+/* hormuz */
+.svgbox{background:#fff;border:2px solid var(--line);border-radius:14px;padding:6px;margin:8px 0}
+svg{width:100%;height:auto;display:block}
+.slider{display:flex;align-items:center;gap:12px;font-size:18px;font-weight:800;margin:8px 0}
+input[type=range]{flex:1;accent-color:var(--purple);height:30px}
+.big{font-size:22px;font-weight:900}
+.summary div{padding:8px 0;border-bottom:1px dashed var(--line);font-size:17px;line-height:1.6}
+.score{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.score span{background:var(--lpur);border-radius:12px;padding:8px 14px;font-size:17px}
+.score b{color:var(--purple)}
+.src{font-size:12px;color:var(--gray);margin-top:6px}
+@media(max-width:640px){.mgrid{grid-template-columns:1fr 1.3fr}.chip{font-size:15px}.map{grid-template-columns:1fr}.center{grid-column:1}h1{font-size:24px}}
+
+.band{position:sticky;top:0;z-index:20;border-radius:0 0 14px 14px;color:#fff;font-weight:900;font-size:26px;text-align:center;padding:10px;margin:-16px -16px 12px;letter-spacing:1px}
+.chain{display:flex;flex-direction:column;gap:10px}
+.cstep{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 14px;font-size:19px;line-height:1.7}
+.cstep .no{width:36px;height:36px;border-radius:50%;flex:none;color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center}
+.cstep.ok{border-color:var(--green);background:var(--lgreen)}.cstep.no2{border-color:var(--orange);background:var(--lorange)}
+.arrow{text-align:center;font-size:22px;color:var(--gray);margin:-4px 0}
+.check{display:flex;align-items:center;gap:10px;border:2px solid var(--line);border-radius:12px;padding:11px 14px;font-size:18px;background:#fff;cursor:pointer}
+.check input{width:24px;height:24px;accent-color:var(--purple)}
+.check.ok{border-color:var(--green);background:var(--lgreen)}.check.no{border-color:var(--orange);background:var(--lorange)}
+.read{background:#FFFDF6;border:2px solid #EADFC2;border-radius:14px;padding:14px 18px;font-size:18px;line-height:1.8;margin:8px 0}
+.read p{margin:0 0 8px}.read b{color:var(--orange)}
+.gate{text-align:center;padding:10px}
+.gate .hand{font-size:70px}
+.model{background:var(--lgreen);border-left:6px solid var(--green);border-radius:12px;padding:14px 16px;font-size:18px;line-height:1.7;margin-top:12px}
+table.tt{border-collapse:collapse;width:100%;font-size:16px;margin:8px 0}
+table.tt td,table.tt th{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+table.tt th{background:var(--lpur)}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="band" id="band"></div>
+  <div class="top">
+    <span class="tag">6차시 · 우리나라의 영역과 독도</span>
+    <div class="steps" id="steps"></div>
+  </div>
+  <div id="app" class="card"></div>
+</div>
+
+<script>
+/* ===== 교사 설정 ===== */
+const TEACHER_CODE = "1206";   // 선생님 확인 코드 (학생에게 알려 주지 마세요)
+
+const S = {pair:"", a:"", b:"", turn:0, sc:{match:0, chain:0, lose:"", doc:0, best:"", hz2:""}, concl1:"", concl2:"", q:""};
+const STEPS = ["시작","① 용어","② 영역과 독도","③ 독도 근거","④ 호르무즈","⑤ 정리"];
+const COLORS = ["#6B7280","#1D5FA8","#23784A","#C0641B","#7B3FB0","#1B2A4A"];
+let step = 0;
+const $ = s => document.querySelector(s);
+const app = () => $("#app");
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function who(){ const ids=S.ids||[S.a,S.b]; return ids[S.turn % ids.length] }
+function nextTurn(){ S.turn++; if(S.ids && S.ids.length===1) return; const t=$("#turnLbl"); if(t) t.textContent = "👉 지금 누를 사람: " + who(); }
+function turnTag(){
+  if(S.ids && S.ids.length===1) return `<div class="turn" id="turnLbl">👤 혼자 진행: 누르기 전에 교과서에서 근거를 찾아 소리 내어 말해 보세요</div>`;
+  return `<div class="turn" id="turnLbl">👉 지금 누를 사람: ${who()}</div>` }
+function band(txt, color){ const b=$("#band"); b.textContent=txt; b.style.background=color; }
+function drawSteps(){
+  $("#steps").innerHTML = STEPS.map((t,i)=>`<span class="st ${i===step?'on':i<step?'done':''}">${t}</span>`).join("");
+  band(step===0 ? "6차시 · 영역과 독도" : `${STEPS[step]} 진행 중`, COLORS[step]);
+}
+function go(n){ step=n; drawSteps(); [start,match,chain,docs,hormuz,finish][n](); window.scrollTo(0,0); }
+
+/* 선생님 확인 관문 */
+function gate(title, summaryHtml, next){
+  band("✋ 선생님 확인 기다리는 중", "#E0533D");
+  app().innerHTML = `
+  <div class="gate">
+    <div class="hand">✋</div>
+    <h2>${title} 끝!</h2>
+    <p class="sub">손을 들고 선생님을 불러 주세요. 선생님이 확인하고 코드를 넣어 주실 거예요.</p>
+  </div>
+  <div class="card" style="background:var(--bg)">${summaryHtml}</div>
+  <div class="row"><input type="text" id="code" placeholder="선생님 코드" inputmode="numeric" style="flex:1"><button class="btn" id="ok">다음 단계 ▶</button></div>
+  <div class="fb" id="gfb"></div>`;
+  $("#ok").onclick=()=>{ if($("#code").value.trim()===TEACHER_CODE) next(); else {$("#gfb").className="fb no";$("#gfb").textContent="코드가 달라요. 선생님을 불러 주세요.";} };
+}
+
+/* ---------------- 0 시작 ---------------- */
+function start(){
+  app().innerHTML = `
+  <h1>바다는 <span class="hl">어디까지</span> 우리 것일까?</h1>
+  <p class="sub">짝과 디벗 한 대로 함께 풀어요. 화면에 <span class="or">지금 누를 사람</span>이 나오면 그 사람이 누르고, 다른 사람은 <b>교과서 196~200쪽</b>을 펴고 확인해 주세요.</p>
+  <div class="row" style="margin-top:4px">
+    <input type="text" id="na" placeholder="짝 1 학번 (예: 3215)" inputmode="numeric" maxlength="4" style="flex:1;min-width:160px">
+    <input type="text" id="nb" placeholder="짝 2 학번 (예: 3216)" inputmode="numeric" maxlength="4" style="flex:1;min-width:160px">
+    <input type="text" id="nc" placeholder="3명일 때만: 학번" inputmode="numeric" maxlength="4" style="flex:1;min-width:160px">
+  </div>
+  <p class="sub" style="font-size:14px;color:var(--gray);margin-top:6px">※ 3명이 함께 하면 세 번째 칸도 쓰세요. 혼자 해야 할 때는 첫 칸만 쓰세요.</p>
+  <button class="btn wide" id="go">시작하기</button>
+  <p style="text-align:right;margin-top:18px"><button class="btn ghost" id="tch" style="font-size:14px;padding:8px 14px">교사용</button></p>`;
+  $("#go").onclick = () => {
+    const ids = [$("#na").value.trim(), $("#nb").value.trim(), $("#nc").value.trim()].filter(v=>v);
+    if(!ids.length){ alert("학번을 4자리 숫자로 써 주세요. (예: 3215)"); return; }
+    if(ids.some(v=>!/^\d{4}$/.test(v))){ alert("학번은 4자리 숫자로 써 주세요. (예: 3215)"); return; }
+    if(new Set(ids).size !== ids.length){ alert("같은 학번이 있어요. 다시 확인해 주세요."); return; }
+    S.ids = ids; S.a = ids[0]; S.b = ids[1] || ids[0];
+    if(ids.length===1 && !confirm("혼자 진행할까요? 가능하면 다른 짝과 3명이 함께 하는 것이 좋아요.")) return;
+    S.pair = ids.join(" · "); go(1);
+  };
+  $("#tch").onclick = () => { const c=prompt("교사 코드"); if(c===TEACHER_CODE) teacher(); };
+}
+
+/* ---------------- 교사용 ---------------- */
+function teacher(){
+  band("교사용 안내", "#1B2A4A");
+  app().innerHTML = `
+  <h2>교사용 안내</h2>
+  <p class="sub">선생님 확인 코드: <b class="hl">${TEACHER_CODE}</b> (파일 맨 위 TEACHER_CODE에서 바꿀 수 있어요)</p>
+  <table class="tt">
+    <tr><th>시간</th><th>진행</th></tr>
+    <tr><td>3분</td><td>도입: 호르무즈 영상(교사 화면) + "이 바다는 누구의 바다일까?"</td></tr>
+    <tr><td>7분</td><td>명시적 설명: 기선(통상·직선), 해리, 영해와 배타적 경제 수역의 차이 (교과서 197쪽 지도)</td></tr>
+    <tr><td>30분</td><td>웹앱 ①~⑤. <b>②가 끝나면, ④가 끝나면</b> 짝이 손을 들고 선생님 확인을 받아야 다음으로 넘어갑니다.</td></tr>
+    <tr><td>5분</td><td>두세 짝의 결론 문장 발표, 예시 답과 비교</td></tr>
+  </table>
+  <p class="sub"><b>도입 영상 찾기</b> (수업 날짜 기준 최신 뉴스 해설 1편 고르기)<br>
+  <a href="https://www.youtube.com/results?search_query=%ED%98%B8%EB%A5%B4%EB%AC%B4%EC%A6%88+%ED%95%B4%ED%98%91+%EC%99%9C+%EC%A4%91%EC%9A%94" target="_blank">유튜브 검색: 호르무즈 해협 왜 중요</a></p>
+  <p class="sub"><b>참고 기사</b><br>
+  <a href="https://www.khan.co.kr/article/202603032032005" target="_blank">경향신문(2026.3.3) 절묘한 위치 '에너지 동맥'</a><br>
+  <a href="https://www.haesanews.com/news/articleView.html?idxno=153304" target="_blank">해사신문(2026.11.26) 11월에만 유조선 17척 피격</a></p>
+  <p class="sub"><b>선생님 확인 때 볼 것</b><br>
+  ② 관문: 사슬 5칸이 맞았는지, "독도가 없다면" 고른 것에 함정(한반도 영토)을 고르지 않았는지<br>
+  ④ 관문: 질문 2에서 처음 고른 답과 그 까닭을 짝에게 말로 물어보기</p>
+  <button class="btn wide" onclick="go(0)">처음 화면으로</button>`;
+}
+
+/* ---------------- 1 용어 짝 맞추기 ---------------- */
+const TERMS = [
+  ["영토","한반도와 그 부속 도서로 이루어진 땅"],
+  ["영해","기선으로부터 12해리까지의 바다"],
+  ["영공","영토와 영해의 수직 위 하늘"],
+  ["통상 기선","썰물 때의 해안선을 그대로 쓰는 기선 (동해안, 울릉도·독도·제주도)"],
+  ["직선 기선","가장 바깥쪽 섬들을 이은 선 (섬이 많은 서해안·남해안)"],
+  ["배타적 경제 수역","기선에서 200해리까지 중 영해를 뺀 바다. 자원은 우리 권리, 다른 나라 배도 지나갈 수 있음"],
+  ["중간 수역","두 나라의 배타적 경제 수역이 겹쳐 협정으로 함께 관리하는 바다"],
+  ["해리","바다 위의 거리를 나타내는 단위. 1해리는 약 1.852km"]
+];
+function match(){
+  const L = shuffle(TERMS.map(t=>t[0])), R = shuffle(TERMS.map(t=>t[1]));
+  let selT=null, done=0, tries=0;
+  app().innerHTML = `
+  <h2>① 영역 용어와 설명 짝 맞추기</h2>
+  <p class="sub">왼쪽 용어를 누르고, 알맞은 오른쪽 설명을 누르세요. 헷갈리면 <b>교과서 196~197쪽</b>에서 찾아봐요.</p>
+  ${turnTag()}
+  <div class="talk">💬 누르기 전에 <b>"이건 ○○쪽에 있어"</b>라고 짝에게 말해 주세요.</div>
+  <div class="mgrid"><div class="col" id="cl"></div><div class="col" id="cr"></div></div>
+  <div class="fb" id="fb"></div>
+  <button class="btn wide hidden" id="nx">② 영역과 독도로 ▶</button>`;
+  L.forEach(t=>{const b=document.createElement("button");b.className="chip term";b.textContent=t;b.onclick=()=>{
+    if(b.classList.contains("paired"))return; document.querySelectorAll("#cl .chip").forEach(x=>x.classList.remove("sel")); b.classList.add("sel"); selT=b;};$("#cl").appendChild(b)});
+  R.forEach(d=>{const b=document.createElement("button");b.className="chip";b.textContent=d;b.onclick=()=>{
+    if(!selT||b.classList.contains("paired"))return; tries++;
+    const ok = TERMS.find(t=>t[0]===selT.textContent)[1]===d;
+    if(ok){selT.classList.remove("sel");selT.classList.add("paired");b.classList.add("paired");b.textContent="✔ "+selT.textContent+" : "+d;selT=null;done++;nextTurn();
+      if(done===TERMS.length){S.sc.match=tries;
+        $("#fb").className="fb ok";$("#fb").innerHTML=`<b>모두 맞혔어요!</b> ${tries}번 만에 8쌍을 맞췄어요.`;$("#nx").classList.remove("hidden")}}
+    else{b.classList.add("bad");setTimeout(()=>b.classList.remove("bad"),350)}
+  };$("#cr").appendChild(b)});
+  $("#nx").onclick=()=>go(2);
+}
+
+/* ---------------- 2 영역 → 독도의 가치 사슬 ---------------- */
+const CH = [
+  {c:"#1D5FA8", pre:"독도는 우리나라 동쪽 끝의", ans:"영토", opts:["영토","영공","중간 수역"], post:"이다.", why:"교과서 198쪽: 독도는 경상북도 울릉군에 속하는 섬"},
+  {c:"#1D5FA8", pre:"독도의 해안선(통상 기선)에서", ans:"12해리", opts:["3해리","12해리","200해리"], post:"까지가 우리 영해이다.", why:"영해는 기선으로부터 12해리"},
+  {c:"#23784A", pre:"독도가", ans:"기점", opts:["기점","경계선","끝"], post:"이 되어 동해에 우리 배타적 경제 수역이 넓어진다.", why:"교과서 198쪽: 영해와 배타적 경제 수역을 설정하는 데 중요한 기점"},
+  {c:"#C0641B", pre:"그래서 독도 주변 바다의", ans:"어장과 메탄하이드레이트", opts:["어장과 메탄하이드레이트","다른 나라 배의 통행","하늘길"], post:"에 대한 권리가 우리에게 있다. (경제적 가치)", why:"배타적 경제 수역에서는 자원 탐사·개발 권리가 연안국에 있음"},
+  {c:"#7B3FB0", pre:"독도와 그 영해 위 하늘은 우리", ans:"영공", opts:["영해","영공","공해"], post:"이라 항공 교통과 방어에서 중요한 요충지이다. (군사적 가치)", why:"교과서 198쪽: 항공 교통과 방어 기지로서 중요한 군사적 요충지"}
+];
+const LOSE = [
+  {t:"독도 주변 12해리의 영해", ok:true},
+  {t:"동해의 넓은 배타적 경제 수역", ok:true},
+  {t:"독도 주변 어장과 메탄하이드레이트에 대한 권리", ok:true},
+  {t:"한반도 본토의 영토", ok:false},
+  {t:"서해안의 직선 기선", ok:false}
+];
+function chain(){
+  app().innerHTML = `
+  <h2>② 영역이 독도의 가치로 이어지는 사슬</h2>
+  <p class="sub">독도는 왜 중요할까? <b>영역</b>을 따라가며 빈칸을 골라 보세요. (교과서 197~198쪽)</p>
+  ${turnTag()}
+  <div class="talk">💬 고르기 전에 <b>"왜냐하면…"</b>으로 짝에게 이유를 말해 주세요.</div>
+  <div class="chain">${CH.map((c,i)=>`${i?'<div class="arrow">▼</div>':''}<div class="cstep" id="cs${i}"><span class="no" style="background:${c.c}">${i+1}</span><span>${c.pre}</span>
+    <select id="sel${i}"><option value="">고르기</option>${shuffle(c.opts).map(o=>`<option>${o}</option>`).join("")}</select><span>${c.post}</span></div>`).join("")}</div>
+  <p class="sub" style="margin-top:18px"><b>짝 토의</b> 만약 독도가 없다면 우리가 잃는 것은? <span class="or">알맞은 것을 모두</span> 고르세요. (정답은 여러 개예요)</p>
+  <div class="opts">${LOSE.map((l,i)=>`<label class="check" id="lc${i}"><input type="checkbox" id="lo${i}">${l.t}</label>`).join("")}</div>
+  <button class="btn wide" id="chk">확인하기</button>
+  <div class="fb" id="fb"></div>
+  <button class="btn wide hidden" id="nx">선생님 확인 받기 ✋</button>`;
+  document.querySelectorAll("select").forEach(s=>s.onchange=nextTurn);
+  $("#chk").onclick=()=>{
+    if(CH.some((c,i)=>!$("#sel"+i).value)){alert("사슬의 빈칸을 모두 골라 주세요.");return}
+    let ok=0; CH.forEach((c,i)=>{const e=$("#cs"+i);e.classList.remove("ok","no2");const r=$("#sel"+i).value===c.ans;e.classList.add(r?"ok":"no2");if(r)ok++});
+    let lok=0; LOSE.forEach((l,i)=>{const v=$("#lo"+i).checked;const e=$("#lc"+i);e.classList.remove("ok","no");e.classList.add(v===l.ok?"ok":"no");if(v===l.ok)lok++;
+      const msg = l.ok ? (v?"✔ 맞아요: 잃게 돼요":"✖ 골라야 해요: 잃게 돼요") : (v?"✖ 고르면 안 돼요: 독도와 관계없어요":"✔ 맞아요: 잃지 않아요");
+      let t=e.querySelector(".mk"); if(!t){t=document.createElement("span");t.className="mk";t.style.cssText="margin-left:auto;font-size:14px;font-weight:800";e.appendChild(t)} t.textContent=msg; t.style.color=(v===l.ok)?"#23784A":"#C0641B";});
+    const wrongCh = CH.map((c,i)=>$("#sel"+i).value===c.ans?null:(i+1)+"번").filter(Boolean);
+    S.sc.chain=ok; S.sc.lose=lok+"/5";
+    const perfect = ok===5 && lok===5;
+    $("#fb").className="fb "+(perfect?"ok":"no");
+    $("#fb").innerHTML = (perfect?"<b>완벽해요!</b> ":`<b>사슬</b> ${ok}/5 맞음${wrongCh.length?` (다시 볼 칸: <b>${wrongCh.join(", ")}</b>)`:""} · <b>독도가 없다면</b> ${lok===5?"모두 맞음":lok+"/5 맞음"}<br>주황색 칸을 교과서에서 다시 찾아 고친 뒤 <b>확인하기</b>를 다시 눌러 보세요.<br>`)+
+      `<br><b>정리</b> 독도가 우리 <b>영토</b>이기 때문에 → 주변 바다가 <b>영해</b>가 되고 → 독도가 <b>기점</b>이 되어 <b>배타적 경제 수역</b>이 넓어지고 → 그 바다의 <b>자원</b>이 우리 권리가 된다. 독도의 가치는 영역에서 나와요.<br>
+       <span style="font-size:15px;color:var(--gray)">덤: 독도는 울릉도에서 약 87.4km, 일본 오키섬에서 약 157.5km 떨어져 있어요. (교과서 198쪽)</span>`;
+    $("#nx").classList.remove("hidden");
+  };
+  $("#nx").onclick=()=>gate("② 영역과 독도", `<p class="big">👥 ${S.pair}</p><div class="score"><span>사슬 <b>${S.sc.chain}/5</b></span><span>독도가 없다면 <b>${S.sc.lose}</b></span></div>
+    <p class="sub">선생님 질문: "독도의 경제적 가치는 영역과 어떻게 연결될까?"</p>`, ()=>go(3));
+}
+
+/* ---------------- 3 독도 근거 4장 ---------------- */
+const DOCS = [
+  {d:"『세종실록』 「지리지」 (1454년)", m:"조선은 이미 울릉도와 독도의 위치를 알고 기록했다"},
+  {d:"대한 제국 칙령 제41호 (1900년)", m:"대한 제국이 독도를 울릉군이 관할하는 땅으로 법으로 정했다"},
+  {d:"일본 시마네현 고시 제40호 (1905년)", m:"관보에도 싣지 않고 몰래 편입했다 → 정당한 근거가 될 수 없다"},
+  {d:"연합국 최고 사령관 각서(SCAPIN) 제677호 (1946년)", m:"제2차 세계 대전 뒤 연합국이 독도를 일본의 통치에서 분리했다"}
+];
+function docs(){
+  const L = shuffle(DOCS.map(x=>x.d)), R = shuffle(DOCS.map(x=>x.m));
+  let sel=null, done=0, tries=0;
+  app().innerHTML = `
+  <h2>③ 이 자료는 무엇을 보여 줄까?</h2>
+  <p class="sub">독도가 우리 땅임을 보여 주는 자료와 그 뜻을 짝지어 보세요. (교과서 198~200쪽)</p>
+  ${turnTag()}
+  <div class="mgrid"><div class="col" id="cl"></div><div class="col" id="cr"></div></div>
+  <div class="fb" id="fb"></div>
+  <div id="best" class="hidden">
+    <p class="sub" style="margin-top:16px"><b>짝 토의</b> 이 가운데 <span class="hl">가장 강력한 근거</span> 한 장은? 까닭도 한 줄 써 보세요.</p>
+    <select id="bestSel" style="width:100%"><option value="">자료 고르기</option>${DOCS.map(x=>`<option>${x.d}</option>`).join("")}</select>
+    <input type="text" id="bestWhy" placeholder="까닭: 왜냐하면…" style="margin-top:8px">
+    <button class="btn wide" id="bestBtn">제출하고 예시 답 보기</button>
+    <div id="bestEx" class="hidden"></div>
+    <button class="btn wide hidden" id="nx">④ 호르무즈로 ▶</button>
+  </div>`;
+  L.forEach(t=>{const b=document.createElement("button");b.className="chip term";b.textContent=t;b.onclick=()=>{
+    if(b.classList.contains("paired"))return;document.querySelectorAll("#cl .chip").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");sel=b;};$("#cl").appendChild(b)});
+  R.forEach(m=>{const b=document.createElement("button");b.className="chip";b.textContent=m;b.onclick=()=>{
+    if(!sel||b.classList.contains("paired"))return; tries++;
+    const ok=DOCS.find(x=>x.d===sel.textContent).m===m;
+    if(ok){sel.classList.remove("sel");sel.classList.add("paired");b.classList.add("paired");b.textContent="✔ "+m;sel=null;done++;nextTurn();
+      if(done===4){S.sc.doc=tries;$("#fb").className="fb ok";
+        $("#fb").innerHTML="<b>모두 맞혔어요!</b> 조선 시대 기록(1454) → 근대 국가의 법령(1900) → 전쟁 뒤 국제 문서(1946)까지, 독도가 우리 땅이라는 근거는 오랫동안 이어져 왔어요. 1905년 시마네현 고시는 몰래 한 편입이라 근거가 될 수 없어요.";
+        $("#best").classList.remove("hidden")}}
+    else{b.classList.add("bad");setTimeout(()=>b.classList.remove("bad"),350)}
+  };$("#cr").appendChild(b)});
+  const EX = [
+    {k:"세종실록", t:"『세종실록』 「지리지」를 고른다면", a:"가장 오래된 기록(1454년)이기 때문이다. 일본이 편입했다는 1905년보다 약 450년이나 앞서, 조선이 일찍부터 독도를 알고 우리 땅으로 기록했음을 보여 준다."},
+    {k:"칙령", t:"대한 제국 칙령 제41호를 고른다면", a:"나라가 법으로 독도를 울릉군이 다스리는 땅이라고 정했기 때문이다. 단순히 '알았다'를 넘어 실제로 다스렸다는 증거이고, 일본의 시마네현 고시(1905)보다 5년 앞선다."},
+    {k:"SCAPIN", t:"연합국 최고 사령관 각서 제677호를 고른다면", a:"우리나라가 아닌 국제 사회(연합국)가 만든 문서이기 때문이다. 제2차 세계 대전 뒤 독도를 일본의 통치에서 분리해, 다른 나라도 인정했음을 보여 준다."}
+  ];
+  $("#bestBtn").onclick=()=>{
+    const v=$("#bestSel").value, why=$("#bestWhy").value.trim();
+    if(!v||!why){ alert("자료를 고르고, 까닭을 한 줄 써 주세요."); return; }
+    S.sc.best=v+" / "+why;
+    const warn = v.includes("시마네") ? `<div class="fb no" style="display:block;margin-top:10px"><b>다시 생각해 봐요.</b> 시마네현 고시는 일본이 몰래 편입한 자료라서 우리 땅의 근거가 될 수 없어요. 아래 세 자료 가운데 하나를 골라 말해 보세요.</div>` : "";
+    $("#bestEx").innerHTML = warn + `<div class="model"><b>예시 답</b> 정답은 하나가 아니에요. <b>까닭이 자료의 특징과 맞는지</b>가 중요해요.`
+      + EX.map(e=>`<div style="margin-top:10px;${v.includes(e.k)?'background:#fff;border-radius:8px;padding:8px 10px;outline:2px solid var(--green)':''}"><b>${v.includes(e.k)?'👉 ':''}${e.t}</b><br>${e.a}</div>`).join("")
+      + `</div><div class="talk" style="margin-top:10px">💬 우리 까닭과 비교해 보세요. <b>'오래됨', '나라가 법으로 다스림', '국제 사회가 인정함'</b> 가운데 어떤 점을 말했나요?</div>`;
+    $("#bestEx").classList.remove("hidden"); $("#bestBtn").classList.add("hidden"); $("#nx").classList.remove("hidden");
+    $("#bestSel").disabled=true; $("#bestWhy").disabled=true;
+  };
+  $("#nx").onclick=()=>go(4);
+}
+
+/* ---------------- 4 호르무즈 ---------------- */
+function hormuz(){
+  app().innerHTML = `
+  <h2>④ 호르무즈 해협은 누구의 바다일까?</h2>
+  <div class="read">
+    <p>📍 <b>어디일까?</b> 호르무즈 해협은 이란과 아라비아반도 사이, 페르시아만과 오만만을 잇는 좁은 바닷길이에요. 가장 좁은 곳은 약 <b>39km(약 21해리)</b>예요.</p>
+    <p>🛢️ <b>왜 중요할까?</b> 사우디아라비아, 이라크, 아랍 에미리트 등 중동 산유국의 원유가 바다로 나가려면 이곳을 꼭 지나야 해요. 전 세계 바다로 옮겨지는 원유의 약 <b>20%</b>가 이곳을 지나요.</p>
+    <p>⚠️ <b>무슨 일이 있을까?</b> 2026년 2월 이란 전쟁이 일어난 뒤, 이란은 해협이 자기 영해라며 허가 없는 배는 지나가지 못하게 하겠다고 했어요. 미국은 항로가 안전하다며 맞서고 있어요. 요즘 하루에 지나는 배는 약 36척으로, 지난해(약 138척)의 4분의 1 수준이에요.</p>
+    <p>🇰🇷 <b>우리와 무슨 상관?</b> 우리나라는 원유의 약 70%를 중동에서 들여오고, 그 가운데 95% 이상이 이 해협을 지나요.</p>
+    <div class="src">자료: 경향신문(2026.3.3), 데일리안(2026), OBC뉴스(2026.11.30) 보도 종합</div>
+  </div>
+  ${turnTag()}
+  <div class="slider"><span>영해 너비</span><input type="range" id="rg" min="0" max="12" value="0"><span id="rv" class="big">0해리</span></div>
+  <div class="svgbox">
+  <svg viewBox="0 0 800 380">
+    <defs><path id="iran" d="M0,0 L800,0 L800,120 C700,130 610,150 520,160 C470,165 430,150 380,150 C320,150 260,130 180,120 C120,112 60,110 0,105 Z"/><path id="oman" d="M330,380 L330,300 C345,260 380,235 430,222 C470,213 500,235 520,260 C540,290 560,330 580,380 Z"/></defs>
+    <rect x="0" y="0" width="800" height="380" fill="#DCEBF7"/>
+    <g id="bands"></g>
+    <use href="#iran" fill="#F2E3C6" stroke="#B9A27A" stroke-width="2"/>
+    <use href="#oman" fill="#F2E3C6" stroke="#B9A27A" stroke-width="2"/>
+    <text x="400" y="60" font-size="30" font-weight="800" fill="#7A5B2E" text-anchor="middle">이란</text>
+    <text x="455" y="320" font-size="24" font-weight="800" fill="#7A5B2E" text-anchor="middle">오만(무산담)</text>
+    <text x="110" y="250" font-size="22" font-weight="700" fill="#1D5FA8">페르시아만 →</text>
+    <text x="640" y="250" font-size="22" font-weight="700" fill="#1D5FA8">→ 오만만</text>
+    <line x1="430" y1="151" x2="430" y2="222" stroke="#C0641B" stroke-width="3" stroke-dasharray="6 5"/>
+    <text x="440" y="195" font-size="17" font-weight="800" fill="#C0641B">가장 좁은 곳 약 21해리</text>
+    <g id="ship" font-size="26"><text x="150" y="200">🚢</text></g>
+    <line x1="40" y1="350" x2="160" y2="350" stroke="#1B2A4A" stroke-width="3"/>
+    <text x="40" y="342" font-size="14" fill="#1B2A4A">0</text><text x="125" y="342" font-size="14" fill="#1B2A4A">약 35해리</text>
+  </svg>
+  <div class="src">학습용 단순 그림(실제 해안선과 다름). 가장 좁은 폭 약 39km(약 21해리)를 기준으로 비율을 맞췄어요.</div>
+  </div>
+  <div class="talk">💬 막대를 <b>12해리</b>까지 밀어 보세요. 두 나라의 영해는 어떻게 되나요?</div>
+
+  <div id="q1"><p class="sub"><b>질문 1</b> 두 나라가 각각 12해리씩 영해를 정하면, 해협의 가장 좁은 곳은?</p>
+    <div class="opts">${["두 나라 영해 사이에 공해가 남는다","해협 전체가 두 나라의 영해에 들어간다","이란의 영해만 해당된다"].map((o,i)=>`<button class="opt" data-q="1" data-i="${i}">${o}</button>`).join("")}</div>
+    <div class="fb" id="f1"></div></div>
+  <div class="hidden" id="q2"><p class="sub"><b>질문 2</b> 그렇다면 이란은 다른 나라 배가 해협을 지나가는 것을 막아도 될까?</p>
+    <div class="talk">💬 두 사람이 각자 답을 정하고 까닭을 말한 뒤 고르세요.</div>
+    <div class="opts">${["된다. 자기 나라 영해이기 때문이다","안 된다. 국제 규칙이 있다"].map((o,i)=>`<button class="opt" data-q="2" data-i="${i}">${o}</button>`).join("")}</div>
+    <div class="fb" id="f2"></div></div>
+  <div class="hidden" id="q3"><p class="sub"><b>질문 3</b> 우리나라는 대한해협에서 영해를 12해리가 아니라 <b>3해리</b>로 정했어요. 왜 그랬을까? (교과서 197쪽 지도)</p>
+    <div class="opts">${["바다가 얕아서","일본과 거리가 가까워, 두 나라 사이에 배가 지나갈 바다를 남기려고","물고기가 적어서"].map((o,i)=>`<button class="opt" data-q="3" data-i="${i}">${o}</button>`).join("")}</div>
+    <div class="fb" id="f3"></div></div>
+  <button class="btn wide hidden" id="nx">선생님 확인 받기 ✋</button>`;
+  const rg=$("#rg");
+  const draw=()=>{const v=+rg.value;$("#rv").textContent=v+"해리";const w=v*71/21*2;
+    $("#bands").innerHTML = v? `<use href="#iran" stroke="#F3B7A0" stroke-width="${w}" fill="none" opacity=".85"/><use href="#oman" stroke="#A9D3B8" stroke-width="${w}" fill="none" opacity=".85"/>`:"";};
+  rg.oninput=draw; draw();
+  const FB={
+    1:["<b>맞아요!</b> 21해리 &lt; 12해리 + 12해리 = 24해리. 해협 전체가 두 나라의 영해에 들어가요. 그래서 이란은 자기 영해라고 주장해요.","다시 막대를 12해리까지 밀어 보세요. 두 색이 어떻게 되나요?"],
+    3:["<b>맞아요!</b> 영해는 우리 주권이 미치는 바다지만, 다른 나라와 함께 쓰는 바닷길도 남겨 둬야 해요.","교과서 197쪽 지도의 '대한 해협' 설명 상자를 읽어 보세요."]};
+  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    const q=+b.dataset.q,i=+b.dataset.i; if(q===1&&+rg.value<12){alert("먼저 막대를 12해리까지 밀어 보세요!");return}
+    const box=b.parentElement; if(box.dataset.done)return;
+    if(q===2){ box.querySelectorAll(".opt").forEach(x=>x.disabled=true); b.classList.add("sel"); box.dataset.done=1; S.sc.hz2=b.textContent;
+      $("#f2").className="fb ok"; $("#f2").innerHTML="<b>반전!</b> 국제 규칙(유엔 해양법 협약)에서는 해협이 어떤 나라의 영해 안에 있어도, 다른 나라 배가 <b>멈추지 않고 지나가는 것(통과 통항)</b>은 막을 수 없게 되어 있어요. 영해는 주권이 미치는 바다이지만, 국제 사회가 함께 쓰는 길이기도 해요. 그래서 이란의 통제를 두고 국제 사회가 갈등하고 있어요.";
+      $("#q3").classList.remove("hidden"); nextTurn(); return; }
+    const ok = i===1;
+    if(ok){ b.classList.add("ok"); box.dataset.done=1; box.querySelectorAll(".opt").forEach(x=>x.disabled=true);
+      $("#f"+q).className="fb ok"; $("#f"+q).innerHTML=FB[q][0]; nextTurn();
+      if(q===1){$("#q2").classList.remove("hidden");$("#ship").innerHTML='<text x="560" y="205">🚢</text>'}
+      if(q===3){$("#nx").classList.remove("hidden")} }
+    else { b.classList.add("no"); $("#f"+q).className="fb no"; $("#f"+q).innerHTML=FB[q][1]; }
+  });
+  $("#nx").onclick=()=>gate("④ 호르무즈", `<p class="big">👥 ${S.pair}</p><div class="summary"><div><b>질문 2에서 처음 고른 답</b> ${S.sc.hz2}</div><div><b>가장 강력한 독도 근거</b> ${S.sc.best}</div></div>
+    <p class="sub">선생님 질문: "처음에 그렇게 고른 까닭은? 반전을 보고 생각이 바뀌었나?"</p>`, ()=>go(5));
+}
+
+/* ---------------- 5 정리 ---------------- */
+function finish(){
+  app().innerHTML = `
+  <h2>⑤ 오늘의 정리</h2>
+  <p class="sub"><b>짝과 합의해서</b> 한 문장을 완성해 보세요. 독도와 호르무즈를 모두 떠올려 보세요.</p>
+  <div class="talk" style="font-size:19px">바다의 경계는 ( ① ) 때문에 중요하지만, ( ② )도 지켜야 한다.</div>
+  <input type="text" id="c1" placeholder="① 무엇 때문에 중요할까?">
+  <input type="text" id="c2" placeholder="② 무엇도 지켜야 할까?" style="margin-top:8px">
+  <p class="sub" style="margin-top:16px"><b>질문 만들기</b> 오늘 배운 것으로 더 궁금해진 질문을 하나 써 보세요.</p>
+  <input type="text" id="qq" placeholder="예: 바다의 경계가 겹치면 누가 정할까?">
+  <button class="btn wide" id="done">제출하고 예시 답 보기</button>
+  <div id="sum" class="hidden"></div>`;
+  $("#done").onclick=()=>{
+    S.concl1=$("#c1").value.trim(); S.concl2=$("#c2").value.trim(); S.q=$("#qq").value.trim();
+    if(!S.concl1||!S.concl2){alert("①과 ②를 모두 써 주세요.");return}
+    ["#c1","#c2","#qq"].forEach(x=>$(x).disabled=true);
+    const s=S.sc; band("⑤ 정리 완료 ✔","#23784A");
+    $("#sum").classList.remove("hidden");
+    $("#sum").innerHTML=`
+    <div class="card" style="margin-top:16px;border-color:var(--purple)">
+      <p class="big">👥 ${S.pair}</p>
+      <div class="summary">
+        <div><b>우리의 한 문장</b> 바다의 경계는 <span class="hl">${S.concl1}</span> 때문에 중요하지만, <span class="hl">${S.concl2}</span>도 지켜야 한다.</div>
+        <div><b>우리가 만든 질문</b> ${S.q||"(쓰지 않음)"}</div>
+        <div><b>기록</b> 사슬 ${s.chain}/5 · 독도가 없다면 ${s.lose} · 가장 강력한 근거: ${s.best} · 호르무즈 첫 판단: ${s.hz2}</div>
+      </div>
+      <div class="model"><b>예시 답</b><br>바다의 경계는 <b>국가의 주권과 자원이 걸려 있기</b> 때문에 중요하지만, <b>다른 나라 배가 지나갈 수 있는 국제 규칙(평화로운 협력)</b>도 지켜야 한다.</div>
+      <p class="sub" style="margin-top:12px"><b>우리 문장 점검</b> (짝과 함께 체크)</p>
+      <label class="check"><input type="checkbox"> ①에 주권이나 자원(왜 중요한지)이 들어 있다</label>
+      <label class="check" style="margin-top:6px"><input type="checkbox"> ②에 국제 규칙이나 협력(무엇을 지켜야 하는지)이 들어 있다</label>
+      <div class="talk" style="margin-top:12px">📸 이 화면을 선생님께 보여 주세요. (사진을 찍어 패들렛에 올려도 좋아요)</div>
+    </div>`;
+    $("#done").classList.add("hidden");
+  };
+}
+
+drawSteps(); start();
+</script>
+</body>
+</html>
